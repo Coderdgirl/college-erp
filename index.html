@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+  <h1 class="mb-3">College ERP Portal</h1>
+  <p class="lead">Please <a href="{{ url_for('auth.login') }}">login</a> with a seeded account:</p>
+  <div class="row row-cols-1 row-cols-md-3 g-3 mt-2">
+    <div class="col">
+      <div class="card h-100 p-3">
+        <h5>Admin</h5>
+        <p>admin@erp.test / admin123</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 p-3">
+        <h5>Faculty</h5>
+        <p>faculty@erp.test / faculty123</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card h-100 p-3">
+        <h5>Student</h5>
+        <p>student@erp.test / student123</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Student Dashboard</h2>
+
+<h4>Announcements</h4>
+<ul class="list-group mb-4">
+  {% for a in announcements %}
+    <li class="list-group-item">
+      <strong>{{ a.title }}</strong><br>
+      <small class="text-muted">{{ a.created_at }}</small>
+      <p class="mb-0">{{ a.body }}</p>
+    </li>
+  {% else %}
+    <li class="list-group-item">No announcements yet.</li>
+  {% endfor %}
+</ul>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <h4>Attendance</h4>
+    <table class="table table-sm">
+      <thead><tr><th>Date</th><th>Subject</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for r in attendance %}
+          <tr><td>{{ r.date }}</td><td>{{ r.subject }}</td><td>{{ r.status }}</td></tr>
+        {% else %}
+          <tr><td colspan="3">No records.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="col-md-6">
+    <h4>Fees</h4>
+    <table class="table table-sm">
+      <thead><tr><th>Term</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for f in fees %}
+          <tr><td>{{ f.term }}</td><td>{{ f.amount }}</td><td>{{ f.status }}</td></tr>
+        {% else %}
+          <tr><td colspan="3">No fee entries.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h4 class="mt-4">Timetable</h4>
+<table class="table table-sm">
+  <thead><tr><th>Program</th><th>Day</th><th>Period</th><th>Subject</th><th>Faculty</th></tr></thead>
+  <tbody>
+    {% for t in timetable %}
+      <tr><td>{{ t.program }}</td><td>{{ t.day }}</td><td>{{ t.period }}</td><td>{{ t.subject }}</td><td>{{ t.faculty_name }}</td></tr>
+    {% else %}
+      <tr><td colspan="5">No timetable yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
